@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "mode": "quick",
+  "started_utc": "2026-10-29T04:25:10+00:00",
+  "completed_utc": "2026-10-29T04:25:33+00:00",
+  "python": "3.13.5",
+  "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "architecture": "x86_64",
+  "pq_available": false,
+  "selector_benchmark": "skipped_native_liboqs_unavailable",
+  "packages": {
+    "cryptography": "46.0.4",
+    "liboqs-python": null,
+    "pytest": "9.0.2",
+    "matplotlib": "3.10.8",
+    "boto3": "1.43.18"
+  },
+  "git_revision": null,
+  "limitations": [
+    "Quick mode is a smoke test, not a publication-quality measurement run.",
+    "Suite availability and cryptographic mode depend on native liboqs and the configured environment."
+  ],
+  "elapsed_seconds": 23.0
+}

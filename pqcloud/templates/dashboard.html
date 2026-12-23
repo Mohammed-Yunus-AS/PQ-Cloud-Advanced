@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h2>Upload &amp; encrypt</h2>
+<form method="post" action="{{ url_for('upload') }}" enctype="multipart/form-data"><input type="hidden" name="_csrf" value="{{ csrf() }}">
+<label>File</label><input type="file" name="file" required>
+<label>Share with</label><select name="recipients" multiple size="3">{% for u in users %}<option>{{ u }}</option>{% endfor %}</select>
+<label>Suite</label><select name="suite"><option value="auto">auto (adaptive selector)</option>{% for s in suites %}<option>{{ s }}</option>{% endfor %}</select>
+<label>Data must stay confidential for (years) - used by the selector</label><input name="lifetime_years" type="number" min="0" step="0.5" value="1">
+<label>Key passphrase</label><input name="key_passphrase" type="password" required>
+<p><button>Encrypt &amp; store</button></p></form>
+<p class="mut">Your identity: <code>{{ fp[:32] }}…</code> · post-quantum keys: {{ 'yes (X25519+ML-KEM-768, Ed25519+ML-DSA-65)' if pq else 'no (liboqs missing)' }}</p></div>
+<div class="card"><h2>Your files</h2>{% if not objs %}<p class="mut">Nothing yet.</p>{% else %}
+<table><tr><th>File</th><th>Suite</th><th>Size</th><th>Access</th><th>Actions</th></tr>
+{% for o in objs %}<tr><td>{{ o.label }}<div class="mut">{{ o.oid[:8] }}…</div></td><td>{{ o.suite }}</td><td>{{ '{:,}'.format(o.size) }} B</td>
+<td>{{ shares[o.oid]|join(', ') }}</td><td>
+<form method="post" action="{{ url_for('download', oid=o.oid) }}"><input type="hidden" name="_csrf" value="{{ csrf() }}">
+<input name="key_passphrase" type="password" placeholder="key passphrase" required size="16"> <label style="display:inline"><input type="checkbox" name="require_pq" value="1"> require PQ</label> <button>Download</button></form>
+<form class="inline" method="post" action="{{ url_for('audit', oid=o.oid) }}"><input type="hidden" name="_csrf" value="{{ csrf() }}"><input type="hidden" name="k" value="16"><button class="sec">Integrity audit</button></form>
+{% if o.mine %}<details><summary>Manage</summary>
+<form method="post" action="{{ url_for('share', oid=o.oid) }}"><input type="hidden" name="_csrf" value="{{ csrf() }}"><select name="recipients" multiple size="3">{% for u in users %}<option>{{ u }}</option>{% endfor %}</select>
+<input name="key_passphrase" type="password" placeholder="key passphrase" required size="14"> <button class="sec">Share</button></form>
+<form method="post" action="{{ url_for('revoke', oid=o.oid) }}"><input type="hidden" name="_csrf" value="{{ csrf() }}"><select name="target">{% for x in shares[o.oid] if x != user %}<option>{{ x }}</option>{% endfor %}</select>
+<label style="display:inline"><input type="checkbox" name="hard" value="1"> hard (re-encrypt)</label> <input name="key_passphrase" type="password" placeholder="key passphrase" required size="14"> <button class="sec">Revoke</button></form>
+<form method="post" action="{{ url_for('delete', oid=o.oid) }}" onsubmit="return confirm('Delete permanently?')"><input type="hidden" name="_csrf" value="{{ csrf() }}"><button class="bad">Delete</button></form></details>{% endif %}
+</td></tr>{% endfor %}</table>{% endif %}</div>{% endblock %}

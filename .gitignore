@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Private cryptographic identities
+*.id
+*.pem
+*.key
+*.pqc
+*.pqc.keys
+*.keys
+
+# Generated test identities
+alice.pub
+bob.pub
+
+# Secret configuration
+.env
+.env.*
+!.env.example
+
+# Local vault and storage
+data/
+vault-data/
+demo-vault/
+demo-vault-backup/
+seaweed-data/
+
+# Post-quantum native libraries
+liboqs-install/
+build/
+dist/
+*.dll
+*.lib
+*.obj
+*.pdb
+
+# Temporary test files
+sample.txt
+recovered.txt
+vault-recovered.txt
+data-before-tamper.pqc
+
+# IDE files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+# Python package metadata
+pqcloud.egg-info/
+
+# Generated folders
+htmlcov/
+.coverage
+.tox/

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h2>Sign in</h2>
+<form method="post"><input type="hidden" name="_csrf" value="{{ csrf() }}"><input type="hidden" name="mode" value="login">
+<label>Username</label><input name="username" required autocomplete="username"><label>Login password</label><input name="password" type="password" required autocomplete="current-password">
+<p><button>Sign in</button></p></form></div>
+<div class="card"><h2>Create account</h2>
+<p class="mut">Two secrets: a <b>login password</b> (to open the site) and a separate <b>key passphrase</b> that protects your encryption keys. The passphrase is never stored; if you lose it your files cannot be recovered.</p>
+<form method="post"><input type="hidden" name="_csrf" value="{{ csrf() }}"><input type="hidden" name="mode" value="register">
+<label>Username</label><input name="username" required><label>Login password (min 10)</label><input name="password" type="password" required autocomplete="new-password">
+<label>Key passphrase (min 10, different)</label><input name="key_passphrase" type="password" required autocomplete="new-password">
+<p><button>Create account &amp; generate keys</button></p></form></div>{% endblock %}

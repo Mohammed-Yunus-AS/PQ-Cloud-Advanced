@@ -1,0 +1,4 @@
+# Runtime requirements. PQ mode additionally needs the native library and requirements-pq.txt.
+cryptography>=42
+flask>=3.0
+boto3>=1.34

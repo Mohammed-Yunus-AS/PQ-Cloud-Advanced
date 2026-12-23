@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h2>Integrity audit: {{ label }}</h2>
+<p class="{{ 'ok' if rep.ok else 'bad' }}"><b>{{ 'PASS' if rep.ok else 'FAIL' }}</b> - {{ rep.detail }}</p>
+<table><tr><td>Owner signature over Merkle root</td><td>{{ 'valid' if rep.signature_ok else 'INVALID' }}</td></tr>
+<tr><td>Chunks in object</td><td>{{ rep.n_chunks }}</td></tr><tr><td>Chunks sampled</td><td>{{ rep.sampled|length }}</td></tr>
+<tr><td>Failed chunks</td><td>{{ rep.failed or 'none' }}</td></tr><tr><td>Data fetched / requests</td><td>{{ '{:,}'.format(rep.bytes_fetched) }} B / {{ rep.requests }}</td></tr></table>
+<p class="mut">The auditor needs no decryption key: it checks sampled ciphertext chunks against the Merkle root the owner signed.</p>
+<p><a href="{{ url_for('dashboard') }}">← Back</a></p></div>{% endblock %}

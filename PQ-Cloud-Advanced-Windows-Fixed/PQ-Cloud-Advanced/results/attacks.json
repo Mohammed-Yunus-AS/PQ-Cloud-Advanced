@@ -1,0 +1,54 @@
+{
+ "env": {
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "logical_cpus": 5,
+  "aes_ni": true,
+  "sha_ni": true,
+  "python": "3.13.5",
+  "os": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "cryptography": "46.0.4",
+  "date": "2026-10-29",
+  "ram_mb": 5947,
+  "liboqs": null
+ },
+ "n_per_attack": 1,
+ "suite": "ECC-AESGCM",
+ "matrix": {
+  "UG-style (RSA+AES-GCM, whole file)": {
+   "A1 bit flip in ciphertext": "REJECTED",
+   "A2 truncate tail": "REJECTED",
+   "A3 drop middle chunk": "n/a",
+   "A4 reorder chunks": "n/a",
+   "A5 duplicate chunk": "n/a",
+   "A6 splice chunk from other file": "n/a",
+   "A9 suite downgrade in header": "n/a",
+   "A7 tamper signature / trailer": "REJECTED",
+   "A8 malicious recipient forges content": "REJECTED",
+   "A10 swap in key block of another file": "REJECTED"
+  },
+  "Naive chunked AES-GCM": {
+   "A1 bit flip in ciphertext": "REJECTED",
+   "A2 truncate tail": "undetected",
+   "A3 drop middle chunk": "REJECTED",
+   "A4 reorder chunks": "REJECTED",
+   "A5 duplicate chunk": "REJECTED",
+   "A6 splice chunk from other file": "REJECTED",
+   "A7 tamper signature / trailer": "n/a (none exists)",
+   "A8 malicious recipient forges content": "undetected",
+   "A9 suite downgrade in header": "n/a",
+   "A10 swap in key block of another file": "REJECTED"
+  },
+  "PQ-Cloud (ECC-AESGCM)": {
+   "A1 bit flip in ciphertext": "REJECTED",
+   "A2 truncate tail": "REJECTED",
+   "A3 drop middle chunk": "REJECTED",
+   "A4 reorder chunks": "REJECTED",
+   "A5 duplicate chunk": "REJECTED",
+   "A6 splice chunk from other file": "REJECTED",
+   "A7 tamper signature / trailer": "REJECTED",
+   "A8 malicious recipient forges content": "REJECTED",
+   "A9 suite downgrade in header": "REJECTED",
+   "A10 swap in key block of another file": "REJECTED"
+  }
+ }
+}

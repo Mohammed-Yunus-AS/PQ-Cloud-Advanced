@@ -1,0 +1,115 @@
+{
+ "env": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "logical_cpus": 1,
+  "aes_ni": true,
+  "sha_ni": true,
+  "python": "3.12.3",
+  "os": "Linux-6.18.44-fc-v180-x86_64-with-glibc2.39",
+  "cryptography": "46.0.6",
+  "date": "2026-10-28",
+  "ram_mb": 3995,
+  "liboqs": "0.14.0",
+  "liboqs_python": "0.16.0.1"
+ },
+ "scaling": [
+  {
+   "suite": "ECC-AESGCM",
+   "recipients": 1,
+   "enc_s": 0.00034434400004101917,
+   "keyblock_bytes": 436
+  },
+  {
+   "suite": "ECC-AESGCM",
+   "recipients": 2,
+   "enc_s": 0.0006700490000639547,
+   "keyblock_bytes": 703
+  },
+  {
+   "suite": "ECC-AESGCM",
+   "recipients": 4,
+   "enc_s": 0.0011249810000890648,
+   "keyblock_bytes": 1237
+  },
+  {
+   "suite": "ECC-AESGCM",
+   "recipients": 8,
+   "enc_s": 0.0012574570000651875,
+   "keyblock_bytes": 2305
+  },
+  {
+   "suite": "ECC-AESGCM",
+   "recipients": 16,
+   "enc_s": 0.0024487069999850064,
+   "keyblock_bytes": 4447
+  },
+  {
+   "suite": "ECC-AESGCM",
+   "recipients": 32,
+   "enc_s": 0.005521372999965024,
+   "keyblock_bytes": 8735
+  },
+  {
+   "suite": "ECC-AESGCM",
+   "recipients": 64,
+   "enc_s": 0.009592985000040244,
+   "keyblock_bytes": 17311
+  },
+  {
+   "suite": "PQH-AESGCM",
+   "recipients": 1,
+   "enc_s": 0.00048231299990675325,
+   "keyblock_bytes": 1888
+  },
+  {
+   "suite": "PQH-AESGCM",
+   "recipients": 2,
+   "enc_s": 0.0005634200000486089,
+   "keyblock_bytes": 3607
+  },
+  {
+   "suite": "PQH-AESGCM",
+   "recipients": 4,
+   "enc_s": 0.0009846799999877476,
+   "keyblock_bytes": 7045
+  },
+  {
+   "suite": "PQH-AESGCM",
+   "recipients": 8,
+   "enc_s": 0.0015987159999895084,
+   "keyblock_bytes": 13921
+  },
+  {
+   "suite": "PQH-AESGCM",
+   "recipients": 16,
+   "enc_s": 0.003101238999988709,
+   "keyblock_bytes": 27679
+  },
+  {
+   "suite": "PQH-AESGCM",
+   "recipients": 32,
+   "enc_s": 0.006202405999943039,
+   "keyblock_bytes": 55199
+  },
+  {
+   "suite": "PQH-AESGCM",
+   "recipients": 64,
+   "enc_s": 0.011180235999972865,
+   "keyblock_bytes": 110239
+  }
+ ],
+ "revocation": [
+  {
+   "size_mb": 10,
+   "share_s": 0.000321364999990692,
+   "soft_revoke_s": 3.7289999568201893e-06,
+   "hard_revoke_s": 0.035667450000005374
+  },
+  {
+   "size_mb": 100,
+   "share_s": 0.00031863750001548397,
+   "soft_revoke_s": 3.639500050667266e-06,
+   "hard_revoke_s": 0.44330132799996136
+  }
+ ]
+}

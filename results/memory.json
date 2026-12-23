@@ -1,0 +1,80 @@
+{
+ "env": {
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "logical_cpus": 5,
+  "aes_ni": true,
+  "sha_ni": true,
+  "python": "3.13.5",
+  "os": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "cryptography": "46.0.4",
+  "date": "2026-10-29",
+  "ram_mb": 5947,
+  "liboqs": null
+ },
+ "results": [
+  {
+   "scheme": "UG",
+   "suite": "RSA-2048+AES-GCM",
+   "size_mb": 16,
+   "op": "enc",
+   "peak_mb": 130.64453125,
+   "baseline_mb": 98.01953125
+  },
+  {
+   "scheme": "UG",
+   "suite": "RSA-2048+AES-GCM",
+   "size_mb": 16,
+   "op": "enc+dec",
+   "peak_mb": 146.671875,
+   "baseline_mb": 98.015625
+  },
+  {
+   "scheme": "PQ-Cloud",
+   "suite": "ECC-AESGCM",
+   "size_mb": 16,
+   "op": "enc",
+   "peak_mb": 99.1484375,
+   "baseline_mb": 98.2734375
+  },
+  {
+   "scheme": "PQ-Cloud",
+   "suite": "ECC-AESGCM",
+   "size_mb": 16,
+   "op": "enc+dec",
+   "peak_mb": 99.14453125,
+   "baseline_mb": 98.39453125
+  },
+  {
+   "scheme": "UG",
+   "suite": "RSA-2048+AES-GCM",
+   "size_mb": 64,
+   "op": "enc",
+   "peak_mb": 226.64453125,
+   "baseline_mb": 98.01953125
+  },
+  {
+   "scheme": "UG",
+   "suite": "RSA-2048+AES-GCM",
+   "size_mb": 64,
+   "op": "enc+dec",
+   "peak_mb": 226.703125,
+   "baseline_mb": 98.01953125
+  },
+  {
+   "scheme": "PQ-Cloud",
+   "suite": "ECC-AESGCM",
+   "size_mb": 64,
+   "op": "enc",
+   "peak_mb": 99.1484375,
+   "baseline_mb": 98.2734375
+  },
+  {
+   "scheme": "PQ-Cloud",
+   "suite": "ECC-AESGCM",
+   "size_mb": 64,
+   "op": "enc+dec",
+   "peak_mb": 99.19140625,
+   "baseline_mb": 98.31640625
+  }
+ ]
+}

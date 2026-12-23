@@ -1,0 +1,101 @@
+{
+ "env": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "logical_cpus": 1,
+  "aes_ni": true,
+  "sha_ni": true,
+  "python": "3.12.3",
+  "os": "Linux-6.18.44-fc-v180-x86_64-with-glibc2.39",
+  "cryptography": "46.0.6",
+  "date": "2026-10-28",
+  "ram_mb": 3995,
+  "liboqs": "0.14.0",
+  "liboqs_python": "0.16.0.1"
+ },
+ "results": [
+  {
+   "scheme": "UG",
+   "size_mb": 32,
+   "op": "enc",
+   "peak_mb": 90.515625,
+   "baseline_mb": 25.796875
+  },
+  {
+   "scheme": "UG",
+   "size_mb": 32,
+   "op": "enc+dec",
+   "peak_mb": 90.62109375,
+   "baseline_mb": 26.11328125
+  },
+  {
+   "scheme": "PQ-Cloud",
+   "size_mb": 32,
+   "op": "enc",
+   "peak_mb": 31.56640625,
+   "baseline_mb": 31.03125
+  },
+  {
+   "scheme": "PQ-Cloud",
+   "size_mb": 32,
+   "op": "enc+dec",
+   "peak_mb": 31.765625,
+   "baseline_mb": 31.08203125
+  },
+  {
+   "scheme": "UG",
+   "size_mb": 128,
+   "op": "enc",
+   "peak_mb": 282.73828125,
+   "baseline_mb": 26.26171875
+  },
+  {
+   "scheme": "UG",
+   "size_mb": 128,
+   "op": "enc+dec",
+   "peak_mb": 282.875,
+   "baseline_mb": 26.3046875
+  },
+  {
+   "scheme": "PQ-Cloud",
+   "size_mb": 128,
+   "op": "enc",
+   "peak_mb": 31.78125,
+   "baseline_mb": 31.09765625
+  },
+  {
+   "scheme": "PQ-Cloud",
+   "size_mb": 128,
+   "op": "enc+dec",
+   "peak_mb": 32.0078125,
+   "baseline_mb": 31.07421875
+  },
+  {
+   "scheme": "UG",
+   "size_mb": 512,
+   "op": "enc",
+   "peak_mb": 1050.66015625,
+   "baseline_mb": 26.24609375
+  },
+  {
+   "scheme": "UG",
+   "size_mb": 512,
+   "op": "enc+dec",
+   "peak_mb": 1050.80078125,
+   "baseline_mb": 26.23046875
+  },
+  {
+   "scheme": "PQ-Cloud",
+   "size_mb": 512,
+   "op": "enc",
+   "peak_mb": 32.28125,
+   "baseline_mb": 31.09765625
+  },
+  {
+   "scheme": "PQ-Cloud",
+   "size_mb": 512,
+   "op": "enc+dec",
+   "peak_mb": 33.26953125,
+   "baseline_mb": 31.2109375
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+data/
+*.id
+vault-data/
+.pytest_cache/

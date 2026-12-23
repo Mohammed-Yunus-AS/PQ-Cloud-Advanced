@@ -1,0 +1,54 @@
+{
+  "experiment": "Live SeaweedFS PQH-AESGCM integrity test",
+  "timestamp_utc": "2026-12-08T17:13:13.157285+00:00",
+  "environment": {
+    "python": "3.12.6",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "configuration": {
+    "endpoint": "http://127.0.0.1:8333",
+    "bucket": "pqcloud",
+    "storage_prefix": "research-integrity/20261208_224312/",
+    "suite": "PQH-AESGCM",
+    "plaintext_bytes": 10485760,
+    "chunk_size_bytes": 65536
+  },
+  "clean_audit": {
+    "ok": true,
+    "signature_ok": true,
+    "total_chunks": 160,
+    "sampled_chunks": 160,
+    "failed_chunks": [],
+    "bytes_fetched": 10502180,
+    "requests": 169,
+    "detail": "all sampled chunks verified"
+  },
+  "clean_download": {
+    "success": true,
+    "sha256_match": true,
+    "recovered_sha256": "9fc60f9b860636bdf764966d02eb93317a2900b623b0b7f7973a7311e95a7021"
+  },
+  "corrupted_audit": {
+    "ok": false,
+    "signature_ok": true,
+    "total_chunks": 160,
+    "sampled_chunks": 160,
+    "failed_chunks": [
+      80
+    ],
+    "bytes_fetched": 10502180,
+    "requests": 169,
+    "detail": "1 sampled chunk(s) failed"
+  },
+  "tampering": {
+    "chunk_modified": 80,
+    "byte_offset": 5244387,
+    "detected": true
+  },
+  "corrupted_download": {
+    "rejected": true,
+    "reason": "authentication failed at chunk 80"
+  },
+  "object_id": "7a35892efa8291585f7e0ccbcb8428da",
+  "overall_status": "PASS"
+}

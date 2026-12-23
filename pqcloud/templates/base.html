@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PQ-Cloud</title>
+<style>
+:root{--bg:#f7f8fa;--fg:#15202b;--card:#fff;--mut:#5b6b7b;--acc:#1f5fbf;--bd:#dde3ea;--ok:#177245;--bad:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1720;--fg:#e6edf3;--card:#17212c;--mut:#9fb0c0;--acc:#6aa7ff;--bd:#283544;--ok:#4cc38a;--bad:#ff7b72}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;border-bottom:1px solid var(--bd);background:var(--card)}
+header b{font-size:17px}main{max-width:980px;margin:24px auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:18px;margin-bottom:18px}
+input,select,button{font:inherit;padding:8px 10px;border-radius:7px;border:1px solid var(--bd);background:var(--bg);color:var(--fg)}
+button{background:var(--acc);color:#fff;border:0;cursor:pointer}button.sec{background:transparent;color:var(--acc);border:1px solid var(--acc)}button.bad{background:var(--bad)}
+label{display:block;margin:10px 0 4px;color:var(--mut);font-size:13px}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--bd);vertical-align:top}
+.flash{background:var(--card);border-left:4px solid var(--acc);padding:10px 14px;margin-bottom:12px;border-radius:6px}.mut{color:var(--mut);font-size:13px}.ok{color:var(--ok)}.bad{color:var(--bad)}
+details{margin:4px 0}summary{cursor:pointer;color:var(--acc)}form.inline{display:inline}code{font-size:12px}
+</style></head><body>
+<header><b>🔐 PQ-Cloud</b>{% if session.user %}<form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="_csrf" value="{{ csrf() }}"><span class="mut">{{ session.user }}</span> <button class="sec">Log out</button></form>{% endif %}</header>
+<main>{% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}{% block body %}{% endblock %}</main></body></html>

@@ -1,0 +1,130 @@
+{
+ "env": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "logical_cpus": 1,
+  "aes_ni": true,
+  "sha_ni": true,
+  "python": "3.12.3",
+  "os": "Linux-6.18.44-fc-v180-x86_64-with-glibc2.39",
+  "cryptography": "46.0.6",
+  "date": "2026-10-28",
+  "ram_mb": 3995,
+  "liboqs": "0.14.0",
+  "liboqs_python": "0.16.0.1"
+ },
+ "size": 16777216,
+ "chunk": 16384,
+ "audit_cost": [
+  {
+   "k": 4,
+   "seconds": 0.004752455000016198,
+   "bytes": 102020,
+   "requests": 10,
+   "object_bytes": 16797252
+  },
+  {
+   "k": 16,
+   "seconds": 0.01818642400007775,
+   "bytes": 298820,
+   "requests": 22,
+   "object_bytes": 16797252
+  },
+  {
+   "k": 64,
+   "seconds": 0.07373522499983665,
+   "bytes": 1086020,
+   "requests": 70,
+   "object_bytes": 16797252
+  },
+  {
+   "k": 256,
+   "seconds": 0.47428502200000366,
+   "bytes": 4234820,
+   "requests": 262,
+   "object_bytes": 16797252
+  }
+ ],
+ "detection": [
+  {
+   "corrupt_frac": 0.005,
+   "corrupt_chunks": 5,
+   "n_chunks": 1024,
+   "k": 16,
+   "trials": 100,
+   "empirical": 0.08,
+   "theory": 0.07586512927429412
+  },
+  {
+   "corrupt_frac": 0.005,
+   "corrupt_chunks": 5,
+   "n_chunks": 1024,
+   "k": 64,
+   "trials": 100,
+   "empirical": 0.25,
+   "theory": 0.2762763258132721
+  },
+  {
+   "corrupt_frac": 0.005,
+   "corrupt_chunks": 5,
+   "n_chunks": 1024,
+   "k": 128,
+   "trials": 100,
+   "empirical": 0.53,
+   "theory": 0.48780837013047096
+  },
+  {
+   "corrupt_frac": 0.01,
+   "corrupt_chunks": 10,
+   "n_chunks": 1024,
+   "k": 16,
+   "trials": 100,
+   "empirical": 0.13,
+   "theory": 0.14630858688190318
+  },
+  {
+   "corrupt_frac": 0.01,
+   "corrupt_chunks": 10,
+   "n_chunks": 1024,
+   "k": 64,
+   "trials": 100,
+   "empirical": 0.55,
+   "theory": 0.47708364354995403
+  },
+  {
+   "corrupt_frac": 0.01,
+   "corrupt_chunks": 10,
+   "n_chunks": 1024,
+   "k": 128,
+   "trials": 100,
+   "empirical": 0.65,
+   "theory": 0.7385817703920947
+  },
+  {
+   "corrupt_frac": 0.05,
+   "corrupt_chunks": 51,
+   "n_chunks": 1024,
+   "k": 16,
+   "trials": 100,
+   "empirical": 0.53,
+   "theory": 0.5611555866557996
+  },
+  {
+   "corrupt_frac": 0.05,
+   "corrupt_chunks": 51,
+   "n_chunks": 1024,
+   "k": 64,
+   "trials": 100,
+   "empirical": 0.96,
+   "theory": 0.9658640726742562
+  },
+  {
+   "corrupt_frac": 0.05,
+   "corrupt_chunks": 51,
+   "n_chunks": 1024,
+   "k": 128,
+   "trials": 100,
+   "empirical": 1.0,
+   "theory": 0.9990830892097992
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+# Install after building/installing native liboqs (see scripts/install_liboqs.sh).
+liboqs-python>=0.14

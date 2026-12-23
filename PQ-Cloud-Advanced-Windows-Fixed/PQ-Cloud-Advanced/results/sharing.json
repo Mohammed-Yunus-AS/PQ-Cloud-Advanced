@@ -1,0 +1,54 @@
+{
+ "env": {
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "logical_cpus": 5,
+  "aes_ni": true,
+  "sha_ni": true,
+  "python": "3.13.5",
+  "os": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "cryptography": "46.0.4",
+  "date": "2026-10-29",
+  "ram_mb": 5947,
+  "liboqs": null
+ },
+ "scaling": [
+  {
+   "suite": "ECC-AESGCM",
+   "recipients": 1,
+   "enc_s": 0.0002257799999370036,
+   "keyblock_bytes": 436
+  },
+  {
+   "suite": "ECC-AESGCM",
+   "recipients": 2,
+   "enc_s": 0.00033954199989238987,
+   "keyblock_bytes": 703
+  },
+  {
+   "suite": "ECC-AESGCM",
+   "recipients": 4,
+   "enc_s": 0.0005540039999232249,
+   "keyblock_bytes": 1237
+  },
+  {
+   "suite": "ECC-AESGCM",
+   "recipients": 8,
+   "enc_s": 0.001001049000024068,
+   "keyblock_bytes": 2305
+  },
+  {
+   "suite": "ECC-AESGCM",
+   "recipients": 16,
+   "enc_s": 0.0019313400000555703,
+   "keyblock_bytes": 4447
+  }
+ ],
+ "revocation": [
+  {
+   "size_mb": 10,
+   "share_s": 0.00020637599993733602,
+   "soft_revoke_s": 1.196799996705522e-05,
+   "hard_revoke_s": 0.03050216800011185
+  }
+ ]
+}
